@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Lint Dockerfile
+        run: docker run --rm -i hadolint/hadolint hadolint --failure-threshold error - < Dockerfile
+      # Reports a failed build to Picokoi (https://picokoi.com) as an event.
+      - uses: AbelNavarro/picokoi-ping-action@v1
+        if: always()
+        with:
+          event-url: ${{ secrets.PICOKOI_EVENT_URL }}
