@@ -16,3 +16,7 @@ mv /tmp/cirros_img/disk.img /tmp/cirros_img/cirros-thttpd.img
 
 # Notes
 * The container takes about 4GB of disk space
+
+## Monitoring
+
+A weekly [heartbeat workflow](.github/workflows/heartbeat.yml) pings [Picokoi](https://picokoi.com/?utm_source=github&utm_medium=readme&utm_campaign=docker-cirros-builder), which alerts when the run fails or stops arriving.
